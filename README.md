@@ -2,7 +2,7 @@
 
 English · [日本語](README.ja.md)
 
-![Obsidian 1.12.4+](https://img.shields.io/badge/Obsidian-1.12.4%2B-7C3AED?logo=obsidian&logoColor=white) [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![Release 0.1.0](https://img.shields.io/badge/Release-0.1.0-blue)](https://github.com/temp176/obsidian-bookmark-bases/releases/tag/0.1.0) [![CI](https://github.com/temp176/obsidian-bookmark-bases/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/temp176/obsidian-bookmark-bases/actions/workflows/check.yml)
+![Obsidian 1.12.4+](https://img.shields.io/badge/Obsidian-1.12.4%2B-7C3AED?logo=obsidian&logoColor=white) [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![GitHub Release](https://img.shields.io/github/v/release/temp176/obsidian-bookmark-bases?label=Release)](https://github.com/temp176/obsidian-bookmark-bases/releases/latest) [![CI](https://github.com/temp176/obsidian-bookmark-bases/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/temp176/obsidian-bookmark-bases/actions/workflows/check.yml)
 
 Bookmark Bases adds the **Bookmarks** layout to Obsidian Bases. Browse saved links as a list or cards, using your existing Markdown notes.
 
@@ -17,7 +17,7 @@ Titles with an external-link icon open HTTP(S) URLs without embedded credentials
 ## Install manually
 
 1. In Obsidian 1.12.4 or later, enable **Bases** under **Settings → Core plugins**.
-2. Download `main.js`, `manifest.json` and `styles.css` from **Assets** in [Release 0.1.0](https://github.com/temp176/obsidian-bookmark-bases/releases/tag/0.1.0).
+2. Download `main.js`, `manifest.json` and `styles.css` from **Assets** in the [latest release](https://github.com/temp176/obsidian-bookmark-bases/releases/latest).
 3. Create `.obsidian/plugins/bookmark-bases/` in your vault and put all three files directly inside it.
 4. Reload Obsidian and enable **Bookmark Bases** under **Settings → Community plugins**.
 5. Open a base and add a view with the **Bookmarks** layout.

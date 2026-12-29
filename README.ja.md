@@ -2,7 +2,7 @@
 
 [English](README.md) · 日本語
 
-![Obsidian 1.12.4+](https://img.shields.io/badge/Obsidian-1.12.4%2B-7C3AED?logo=obsidian&logoColor=white) [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![Release 0.1.0](https://img.shields.io/badge/Release-0.1.0-blue)](https://github.com/temp176/obsidian-bookmark-bases/releases/tag/0.1.0) [![CI](https://github.com/temp176/obsidian-bookmark-bases/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/temp176/obsidian-bookmark-bases/actions/workflows/check.yml)
+![Obsidian 1.12.4+](https://img.shields.io/badge/Obsidian-1.12.4%2B-7C3AED?logo=obsidian&logoColor=white) [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![GitHub Release](https://img.shields.io/github/v/release/temp176/obsidian-bookmark-bases?label=Release)](https://github.com/temp176/obsidian-bookmark-bases/releases/latest) [![CI](https://github.com/temp176/obsidian-bookmark-bases/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/temp176/obsidian-bookmark-bases/actions/workflows/check.yml)
 
 Bookmark Bases は Obsidian の Bases に **Bookmarks** レイアウトを追加します。保存済みの Markdown ノートをブックマークのリストやカードとして表示できます。
 
@@ -17,7 +17,7 @@ Bookmark Bases は Obsidian の Bases に **Bookmarks** レイアウトを追加
 ## 手動でインストールする
 
 1. Obsidian 1.12.4 以降で「設定 → コアプラグイン」から **Bases** を有効にします。
-2. [Release 0.1.0](https://github.com/temp176/obsidian-bookmark-bases/releases/tag/0.1.0) の **Assets** から `main.js`、`manifest.json`、`styles.css` をダウンロードします。
+2. [最新リリース](https://github.com/temp176/obsidian-bookmark-bases/releases/latest) の **Assets** から `main.js`、`manifest.json`、`styles.css` をダウンロードします。
 3. Vault 内に `.obsidian/plugins/bookmark-bases/` を作成し、3ファイルを直接入れます。
 4. Obsidian を再起動し、「設定 → コミュニティプラグイン」で **Bookmark Bases** を有効にします。
 5. Base を開き、**Bookmarks** レイアウトのビューを追加します。
