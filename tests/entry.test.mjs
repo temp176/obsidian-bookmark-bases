@@ -1217,7 +1217,10 @@ for (const layout of ["list", "cards"]) {
         assert.equal(get("actions").gap, "0");
         assert.equal(get("status-pill").padding, "0px 0.35em");
         for (const action of ["edit-tags", "favorite", "note"]) {
-          assert.equal(get(action).minWidth, "44px");
+          const width = action === "edit-tags" ? "44px" : "36px";
+          assert.equal(get(action).minWidth, width);
+          assert.equal(get(action).width, width);
+          assert.equal(get(action).height, "44px");
           assert.equal(get(action).minHeight, "44px");
         }
       }
@@ -1225,3 +1228,20 @@ for (const layout of ["list", "cards"]) {
     assert.equal(writes(), 0);
   });
 }
+
+test("external title keeps its ending and link icon together", async (t) => {
+  const fm = { source: "https://example.org", title: "" };
+  const { render, w } = await singleBookmark(t, fm, {});
+  const sheet = w.document.createElement("style");
+  sheet.textContent = readFileSync("styles.css", "utf8");
+  w.document.head.append(sheet);
+  for (const end of ["1234", "本", "👩‍💻"]) {
+    fm.title = "long_title_".repeat(6) + end;
+    const link = render("a.bookmark-bases-title");
+    const tail = link.querySelector(".bookmark-bases-title-end");
+    assert.equal(link.textContent, fm.title);
+    assert.equal(tail.textContent, end);
+    assert.ok(tail.querySelector(".bookmark-bases-external"));
+    assert.equal(w.getComputedStyle(tail).whiteSpace, "nowrap");
+  }
+});

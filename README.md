@@ -8,9 +8,9 @@ Bookmark Bases adds the **Bookmarks** layout to Obsidian Bases. Browse saved lin
 
 [Install](#install-manually) · [Sample](#try-the-sample-bookmarks) · [Properties](#map-properties) · [Layout](#layout) · [Editing](#edit-bookmarks) · [Images](#images) · [Privacy](#external-images-and-privacy) · [Build](#build-from-source)
 
-![Two sample bookmark cards](docs/preview.png)
+![Three sample bookmarks with tags, status labels and a cover image](docs/preview.png)
 
-*Static preview using synthetic notes and substitute icons. This is not an Obsidian screenshot.*
+*The Reading list view in Obsidian using the [sample bookmarks](examples/).*
 
 Titles with an external-link icon open HTTP(S) URLs without embedded credentials. Other titles and the file button open the note. Use Bases for search, filters, sorting and grouping. No specific folder or note type is required.
 
@@ -79,7 +79,7 @@ TEST_ARTIFACT=1 npm test
 npm audit
 ```
 
-Tests use jsdom and simulated Obsidian APIs. See the [device checklist](QA.md).
+Tests use jsdom and simulated Obsidian APIs.
 
 ## License and acknowledgments
 

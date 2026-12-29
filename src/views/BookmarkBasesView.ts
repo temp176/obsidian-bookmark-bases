@@ -25,6 +25,7 @@ import {
 } from "./viewOptions";
 
 export const VIEW_TYPE = "bookmark-bases-bookmarks";
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 type Mapping = ReturnType<typeof getPropertyMapping>;
 
 export class BookmarkBasesView extends BasesView {
@@ -257,13 +258,17 @@ export class BookmarkBasesView extends BasesView {
     if (!compact) metadata();
     const title = text("title") || file.basename;
     if (url) {
+      // Keep the last grapheme (or a short numeric suffix) with the icon.
+      const end = title.match(/[0-9]{2,4}$/)?.[0] ??
+        graphemes.segment(title).containing(title.length - 1)?.segment ?? "";
       const link = copy.createEl("a", {
         cls: "bookmark-bases-title",
-        text: title,
+        text: title.slice(0, title.length - end.length),
         attr: { href: url, target: "_blank", rel: "noopener noreferrer" },
       });
+      const tail = link.createSpan({ cls: "bookmark-bases-title-end", text: end });
       setIcon(
-        link.createSpan({
+        tail.createSpan({
           cls: "bookmark-bases-external",
           attr: { "aria-hidden": "true" },
         }),

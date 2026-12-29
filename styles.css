@@ -406,13 +406,6 @@ button.bookmark-bases-preset-icon:disabled {
   fill: currentColor;
 }
 
-@media (pointer: coarse) {
-  .bookmark-bases-view button.bookmark-bases-favorite {
-    width: 44px;
-    height: 44px;
-  }
-}
-
 .bookmark-bases-preset-setting {
   display: block;
 }
@@ -918,7 +911,15 @@ button.bookmark-bases-preset-icon:disabled {
     border-color: currentColor;
   }
 
-  .bookmark-bases-view .bookmark-bases-footer button,
+  .bookmark-bases-view .bookmark-bases-footer :is(button.bookmark-bases-favorite, button.bookmark-bases-note) {
+    box-sizing: border-box;
+    width: 36px;
+    min-width: 36px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .bookmark-bases-view .bookmark-bases-footer button.bookmark-bases-edit-tags,
   .bookmark-bases-editor .modal-content button {
     min-height: 44px;
     min-width: 44px;
@@ -965,6 +966,9 @@ button.bookmark-bases-preset-icon:disabled {
   width: 1.1em;
   height: 1.1em;
   object-fit: contain;
+}
+.bookmark-bases-title .bookmark-bases-title-end {
+  white-space: nowrap;
 }
 .bookmark-bases-title .bookmark-bases-external {
   display: inline-block;

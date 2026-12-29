@@ -1,6 +1,6 @@
 {
   "name": "bookmark-bases",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Browse and organize saved web links in Bases.",
   "main": "main.js",
