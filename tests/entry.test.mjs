@@ -1110,3 +1110,68 @@ test("distribution metadata and bundled copyright agree", () => {
     assert.ok(readFileSync("styles.css", "utf8").trim());
   }
 });
+
+for (const layout of ["list", "cards"]) {
+  test(layout + " keeps compact outlines inside coarse pointer targets", async (t) => {
+    const fm = { tags: ["long".repeat(50)], status: "inbox" };
+    const cfg = {
+      bookmarkLayout: layout,
+      bookmarkEnableTagEditing: true,
+      bookmarkEnableStatusEditing: true,
+      bookmarkStatusOptions: ["inbox", "done"],
+      bookmarkStatusColor_inbox: "pink",
+    };
+    const { w, render, writes } = await singleBookmark(t, fm, cfg);
+    const css = readFileSync("styles.css", "utf8");
+    const sheet = w.document.createElement("style");
+    w.document.head.append(sheet);
+    const style = el => w.getComputedStyle(el);
+    sheet.textContent = css;
+    const desktop = render(".bookmark-bases-edit-tags");
+    assert.equal(style(desktop).width, "22px");
+    assert.equal(style(render(".has-status-editor")).position, "relative");
+
+    // jsdom has no pointer media emulation or pseudo-element layout.
+    sheet.textContent = css.replace(/@media \(pointer: coarse\)\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g, "$1");
+    const ring = [...sheet.sheet.cssRules].find(rule =>
+      rule.selectorText?.endsWith("button.bookmark-bases-edit-tags::before"),
+    ).style;
+    assert.equal(ring.width, "24px");
+    assert.equal(ring.height, "24px");
+    assert.equal(ring.getPropertyValue("pointer-events"), "none");
+    assert.equal(ring.getPropertyValue("box-sizing"), "border-box");
+    for (const appearance of ["default", "dot", "pill"]) {
+      cfg.bookmarkStatusAppearance = appearance;
+      const footer = render(".bookmark-bases-footer");
+      const plus = footer.querySelector(".bookmark-bases-edit-tags");
+      assert.equal(style(plus).width, "44px");
+      assert.equal(style(plus).height, "44px");
+      assert.equal(style(plus).minWidth, "44px");
+      assert.equal(style(plus).minHeight, "44px");
+      const row = footer.querySelector(".bookmark-bases-status-row");
+      const pill = row.querySelector(".has-status-editor");
+      const select = pill.querySelector("select");
+      assert.equal(pill.dataset.statusStyle, appearance === "default" ? undefined : appearance);
+      assert.equal(style(row).position, "relative");
+      assert.equal(style(row).minHeight, "44px");
+      assert.equal(style(pill).position, "static");
+      assert.equal(style(pill).minHeight, "26px");
+      assert.equal(style(select).position, "absolute");
+      assert.equal(style(select).height, "100%");
+      assert.equal(style(select).width, "100%");
+      assert.equal(style(select).opacity, "0");
+      assert.ok(pill.querySelector('[data-icon="chevron-down"]'));
+      select.focus();
+      assert.equal(w.document.activeElement, select);
+    }
+    fm.status = "long".repeat(45);
+    const caption = render(".bookmark-bases-status-value");
+    assert.equal(style(caption).overflowWrap, "anywhere");
+    assert.equal(caption.textContent, fm.status);
+    cfg.bookmarkEnableStatusEditing = false;
+    const readonly = render(".bookmark-bases-status-pill");
+    assert.equal(style(readonly).minHeight, "26px");
+    assert.equal(readonly.querySelector("select"), null);
+    assert.equal(writes(), 0);
+  });
+}

@@ -227,14 +227,22 @@ button.bookmark-bases-preset-icon:disabled {
 }
 
 @media (pointer: coarse) {
-  .bookmark-bases-view .bookmark-bases-status-row {
+  /* The transparent select fills the row, including wrapped captions. */
+  .bookmark-bases-view .bookmark-bases-status.bookmark-bases-status-row {
+    position: relative;
     min-height: 44px;
+    min-width: min(44px, 100%);
+  }
+
+  .bookmark-bases-view .bookmark-bases-status-pill {
+    position: static;
+    min-height: 26px;
   }
 
   .bookmark-bases-view select.bookmark-bases-status-select {
-    top: 50%;
-    transform: translateY(-50%);
-    height: 44px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
   }
 
   .bookmark-bases-editor .bookmark-bases-choices button,
@@ -856,9 +864,31 @@ button.bookmark-bases-preset-icon:disabled {
   outline-offset: 2px;
 }
 @media (pointer: coarse) {
-  .bookmark-bases-view
-    .bookmark-bases-footer
-    :is(button, .bookmark-bases-status-pill),
+  .bookmark-bases-view button.bookmark-bases-edit-tags {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border: 0;
+  }
+
+  .bookmark-bases-view button.bookmark-bases-edit-tags::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .bookmark-bases-view button.bookmark-bases-edit-tags:hover::before {
+    border-color: currentColor;
+  }
+
+  .bookmark-bases-view .bookmark-bases-footer button,
   .bookmark-bases-editor .modal-content button {
     min-height: 44px;
     min-width: 44px;
