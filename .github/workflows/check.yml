@@ -1,0 +1,35 @@
+name: Check Bookmark Bases
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: TEST_ARTIFACT=1 npm test
+      - run: npm audit --audit-level=high
+      - run: sha256sum main.js manifest.json styles.css
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bookmark-bases
+          if-no-files-found: error
+          path: |
+            main.js
+            styles.css
+            manifest.json

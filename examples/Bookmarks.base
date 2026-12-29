@@ -1,0 +1,35 @@
+filters:
+  and:
+    - file.ext == "md"
+    - note.bookmarkDemo == true
+views:
+  - type: bookmark-bases-bookmarks
+    name: Reading list
+    bookmarkLayout: list
+    bookmarkStatusOptions: [inbox, organized, archive]
+    bookmarkStatusAppearance: pill
+    bookmarkStatusColor_inbox: orange
+    bookmarkStatusColor_organized: green
+    sort:
+      - property: note.created
+        direction: DESC
+  - type: bookmark-bases-bookmarks
+    name: Cards
+    bookmarkLayout: cards
+    bookmarkColumns: three
+    bookmarkStatusOptions: [inbox, organized, archive]
+    groupBy:
+      property: note.status
+      direction: ASC
+  - type: bookmark-bases-bookmarks
+    name: Compact reading
+    bookmarkLayout: list
+    bookmarkListArrangement: compact
+    bookmarkDescriptionLines: two
+    bookmarkImageSource: fallback
+  - type: bookmark-bases-bookmarks
+    name: Natural cards
+    bookmarkLayout: cards
+    bookmarkCardHeight: natural
+    bookmarkDescriptionLines: unlimited
+    bookmarkImageSource: body
