@@ -235,6 +235,7 @@ button.bookmark-bases-preset-icon:disabled {
   }
 
   .bookmark-bases-view .bookmark-bases-status-pill {
+    width: max-content;
     position: static;
     min-height: 24px;
     padding: 0 0.35em;
@@ -352,7 +353,9 @@ button.bookmark-bases-preset-icon:disabled {
 
 .bookmark-bases-view [data-status-style="dot"]::before {
   content: "";
-  flex: 0 0 0.55em;
+  /* Include the dot in the pill’s intrinsic width on WebKit. */
+  flex: none;
+  width: 0.55em;
   height: 0.55em;
   border-radius: 50%;
   background: var(--bookmark-bases-color);
@@ -966,6 +969,9 @@ button.bookmark-bases-preset-icon:disabled {
   width: 1.1em;
   height: 1.1em;
   object-fit: contain;
+}
+.bookmark-bases-view .bookmark-bases-file-title {
+  word-break: break-all;
 }
 .bookmark-bases-title .bookmark-bases-title-end {
   white-space: nowrap;

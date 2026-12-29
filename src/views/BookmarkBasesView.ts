@@ -132,10 +132,12 @@ export class BookmarkBasesView extends BasesView {
       editing.options,
       this.plugin.presets,
     );
-    const fragment = root.ownerDocument.createDocumentFragment();
+    const fragment = createFragment();
+    if (fragment.ownerDocument !== root.ownerDocument)
+      root.ownerDocument.adoptNode(fragment);
     const rows = new Map<string, HTMLElement>();
     for (const group of this.data.groupedData) {
-      const section = root.ownerDocument.createElement("section");
+      const section = fragment.createEl("section");
       if (group.hasKey())
         section.createEl("h3", { text: group.key?.toString() || "Unassigned" });
       const grid = section.createDiv("bookmark-bases-grid");
@@ -149,7 +151,7 @@ export class BookmarkBasesView extends BasesView {
         rows.set(row.dataset.key, row);
         this.renderRow(row, entry, mapping, editing, appearance);
       }
-      if (grid.childElementCount) fragment.append(section);
+      if (!grid.childElementCount) section.remove();
     }
     root.toggleClass("is-cards", config.get("bookmarkLayout") === "cards");
     root.toggleClass("is-compact", config.get("bookmarkCompact") === true);
@@ -257,12 +259,15 @@ export class BookmarkBasesView extends BasesView {
     };
     if (!compact) metadata();
     const title = text("title") || file.basename;
+    const titleClass = /^\d{4}-\d{2}-\d{2}_\S+$/.test(title)
+      ? "bookmark-bases-title bookmark-bases-file-title"
+      : "bookmark-bases-title";
     if (url) {
       // Keep the last grapheme (or a short numeric suffix) with the icon.
       const end = title.match(/[0-9]{2,4}$/)?.[0] ??
         graphemes.segment(title).containing(title.length - 1)?.segment ?? "";
       const link = copy.createEl("a", {
-        cls: "bookmark-bases-title",
+        cls: titleClass,
         text: title.slice(0, title.length - end.length),
         attr: { href: url, target: "_blank", rel: "noopener noreferrer" },
       });
@@ -276,7 +281,7 @@ export class BookmarkBasesView extends BasesView {
       );
     } else {
       copy.createEl("button", {
-        cls: "bookmark-bases-title",
+        cls: titleClass,
         text: title,
       }).onclick = openNote;
     }

@@ -72,6 +72,7 @@ function setup() {
       return this instanceof type;
     },
   });
+  w.DocumentFragment.prototype.createEl = w.HTMLElement.prototype.createEl;
   const module = {};
   const api = {
     Plugin: class {
@@ -137,6 +138,7 @@ function setup() {
     BooleanValue: class {},
   };
   runInNewContext(source, {
+    createFragment: () => doc.createDocumentFragment(),
     module,
     require: (name) => {
       assert.equal(name, "obsidian");
@@ -1158,6 +1160,8 @@ for (const layout of ["list", "cards"]) {
       assert.equal(style(row).position, "relative");
       assert.equal(style(row).minHeight, "44px");
       assert.equal(style(pill).position, "static");
+      assert.equal(style(pill).width, "max-content");
+      assert.equal(style(pill).maxWidth, "100%");
       assert.equal(style(pill).minHeight, "24px");
       assert.equal(style(select).position, "absolute");
       assert.equal(style(select).height, "100%");
@@ -1235,9 +1239,14 @@ test("external title keeps its ending and link icon together", async (t) => {
   const sheet = w.document.createElement("style");
   sheet.textContent = readFileSync("styles.css", "utf8");
   w.document.head.append(sheet);
+  fm.title = "2026-01-17_example_2012444053405872636";
+  const fileTitle = render("a.bookmark-bases-title");
+  assert.equal(w.getComputedStyle(fileTitle).wordBreak, "break-all");
+  assert.equal(fileTitle.textContent, fm.title);
   for (const end of ["1234", "本", "👩‍💻"]) {
     fm.title = "long_title_".repeat(6) + end;
     const link = render("a.bookmark-bases-title");
+    assert.ok(!link.classList.contains("bookmark-bases-file-title"));
     const tail = link.querySelector(".bookmark-bases-title-end");
     assert.equal(link.textContent, fm.title);
     assert.equal(tail.textContent, end);
