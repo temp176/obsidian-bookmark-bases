@@ -866,6 +866,8 @@ button.bookmark-bases-preset-icon:disabled {
 @media (pointer: coarse) {
   .bookmark-bases-view button.bookmark-bases-edit-tags {
     position: relative;
+    width: 44px;
+    height: 44px;
     border: 0;
   }
 

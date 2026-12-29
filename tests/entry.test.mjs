@@ -1144,6 +1144,8 @@ for (const layout of ["list", "cards"]) {
       cfg.bookmarkStatusAppearance = appearance;
       const footer = render(".bookmark-bases-footer");
       const plus = footer.querySelector(".bookmark-bases-edit-tags");
+      assert.equal(style(plus).width, "44px");
+      assert.equal(style(plus).height, "44px");
       assert.equal(style(plus).minWidth, "44px");
       assert.equal(style(plus).minHeight, "44px");
       const row = footer.querySelector(".bookmark-bases-status-row");
