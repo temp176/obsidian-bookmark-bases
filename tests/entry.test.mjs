@@ -1136,14 +1136,17 @@ for (const layout of ["list", "cards"]) {
     const ring = [...sheet.sheet.cssRules].find(rule =>
       rule.selectorText?.endsWith("button.bookmark-bases-edit-tags::before"),
     ).style;
-    assert.equal(ring.width, "24px");
-    assert.equal(ring.height, "24px");
+    assert.equal(ring.width, "20px");
+    assert.equal(ring.height, "20px");
+    assert.equal(ring.getPropertyValue("inset-inline-start"), "0");
     assert.equal(ring.getPropertyValue("pointer-events"), "none");
     assert.equal(ring.getPropertyValue("box-sizing"), "border-box");
     for (const appearance of ["default", "dot", "pill"]) {
       cfg.bookmarkStatusAppearance = appearance;
       const footer = render(".bookmark-bases-footer");
       const plus = footer.querySelector(".bookmark-bases-edit-tags");
+      assert.equal(style(plus).gridTemplateColumns, "20px");
+      assert.equal(style(plus).justifyContent, "start");
       assert.equal(style(plus).width, "44px");
       assert.equal(style(plus).height, "44px");
       assert.equal(style(plus).minWidth, "44px");
@@ -1155,7 +1158,7 @@ for (const layout of ["list", "cards"]) {
       assert.equal(style(row).position, "relative");
       assert.equal(style(row).minHeight, "44px");
       assert.equal(style(pill).position, "static");
-      assert.equal(style(pill).minHeight, "26px");
+      assert.equal(style(pill).minHeight, "24px");
       assert.equal(style(select).position, "absolute");
       assert.equal(style(select).height, "100%");
       assert.equal(style(select).width, "100%");
@@ -1170,8 +1173,55 @@ for (const layout of ["list", "cards"]) {
     assert.equal(caption.textContent, fm.status);
     cfg.bookmarkEnableStatusEditing = false;
     const readonly = render(".bookmark-bases-status-pill");
-    assert.equal(style(readonly).minHeight, "26px");
+    assert.equal(style(readonly).minHeight, "24px");
     assert.equal(readonly.querySelector("select"), null);
+    assert.equal(writes(), 0);
+  });
+}
+
+for (const layout of ["list", "cards"]) {
+  test(layout + " reduces only touch footer gaps and keeps action targets", async (t) => {
+    const fm = { tags: ["web", "read"], status: "organized", favorite: false };
+    const cfg = {
+      bookmarkLayout: layout,
+      bookmarkEnableTagEditing: true,
+      bookmarkEnableFavoriteEditing: true,
+      bookmarkEnableStatusEditing: true,
+      bookmarkStatusOptions: ["organized", "done"],
+    };
+    const { w, render, writes } = await singleBookmark(t, fm, cfg);
+    const sheet = w.document.createElement("style");
+    w.document.head.append(sheet);
+    const css = readFileSync("styles.css", "utf8");
+    sheet.textContent = css;
+    const style = el => w.getComputedStyle(el);
+    for (const cls of ["footer", "tags", "actions"]) {
+      assert.equal(style(render(".bookmark-bases-" + cls)).gap, "6px");
+    }
+    sheet.textContent = css.replace(/@media \(pointer: coarse\)\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g, "$1");
+    for (const compact of [false, true]) {
+      cfg.bookmarkCompact = compact;
+      for (const tags of [[], ["web", "read"], ["long".repeat(60), "two", "three", "four"]]) {
+        fm.tags = tags;
+        const footer = render(".bookmark-bases-footer");
+        const get = cls => style(footer.querySelector(".bookmark-bases-" + cls));
+        assert.equal(style(footer).gap, "2px");
+        assert.equal(style(footer).flexWrap, "wrap");
+        assert.equal(get("tags").gap, "4px 0");
+        assert.equal(get("tags").flexWrap, "wrap");
+        if (tags.length) {
+          assert.equal(get("tag").padding, "1px 4px");
+          assert.equal(get("tag").marginInlineEnd, "4px");
+          assert.equal(get("tag").maxWidth, "calc(100% - 4px)");
+        }
+        assert.equal(get("actions").gap, "0");
+        assert.equal(get("status-pill").padding, "0px 0.35em");
+        for (const action of ["edit-tags", "favorite", "note"]) {
+          assert.equal(get(action).minWidth, "44px");
+          assert.equal(get(action).minHeight, "44px");
+        }
+      }
+    }
     assert.equal(writes(), 0);
   });
 }
